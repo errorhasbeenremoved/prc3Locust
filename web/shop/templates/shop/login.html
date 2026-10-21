@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title_name %}Вход 🐾{% endblock %}
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="col-md-5 col-lg-4">
+        <div class="card p-4 border-0 shadow-lg" style="background: #111;">
+            <h2 class="text-center mb-4 text-white fw-bold">Вход</h2>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    {{ form.as_p }}
+                </div>
+                <button type="submit" class="btn btn-success w-100 fw-bold py-2">Войти</button>
+            </form>
+            <div class="mt-4 text-center">
+                <span class="text-secondary small">Нет аккаунта?</span>
+                <a href="{% url 'signup' %}" class="text-info small fw-bold ms-1">Зарегистрироваться</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

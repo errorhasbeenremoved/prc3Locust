@@ -1,0 +1,6 @@
+scrape_configs:
+  - job_name: "zoostore"
+    scrape_interval: 1s
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["host.docker.internal:8000"]

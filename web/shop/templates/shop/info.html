@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title_name %}О магазине 🐾{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <h1 class="display-5 fw-bold mb-4 text-white">О нашем магазине</h1>
+        
+        <div class="card p-4 mb-5 border-0 shadow-lg" style="background: #1e1e1e;">
+            <p class="lead text-white fw-medium">Добро пожаловать в специализированный магазин товаров для животных.</p>
+            <p style="color: #cccccc; font-size: 1.1rem;">Наша цель — обеспечить комфортную жизнь для ваших домашних любимцев. Мы тщательно отбираем каждый товар, чтобы ваш питомец получал только лучшее.</p>
+        </div>
+
+        <h2 class="h3 mb-4 fw-bold text-white">Последние обновления</h2>
+        
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100 p-4 border-0 shadow-sm" style="background: #1a1a1a; border-left: 4px solid #0dcaf0 !important;">
+                    <h4 class="text-info fw-bold">Поступление аксессуаров</h4>
+                    <p style="color: #bbbbbb;">В продажу поступили кожаные ошейники и современные переноски для комфортных путешествий.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 p-4 border-0 shadow-sm" style="background: #1a1a1a; border-left: 4px solid #ffc107 !important;">
+                    <h4 class="text-warning fw-bold">Супер-премиум корма</h4>
+                    <p style="color: #bbbbbb;">Обновление ассортимента диетических кормов от ведущих мировых производителей.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

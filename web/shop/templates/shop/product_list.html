@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">
+        <div class="sticky-top" style="top: 100px;">
+            <div class="mb-5 p-4 rounded-4" style="background: #111; border: 1px solid var(--border-color);">
+                <label class="small text-white fw-bold text-uppercase mb-3 d-block">Поиск товаров</label>
+                <form action="{% url 'product_list' %}" method="get">
+                    <input type="text" name="q" class="form-control mb-3" placeholder="Название..." value="{{ request.GET.q }}">
+                </form>
+                
+                <label class="small text-white fw-bold text-uppercase mt-4 mb-3 d-block">Категории</label>
+                <div class="d-flex flex-column gap-2">
+                    <a href="{% url 'product_list' %}" class="small {% if not request.GET.category %}text-white fw-bold{% else %}text-secondary{% endif %} text-decoration-none">Все товары</a>
+                    {% for cat in categories %}
+                    <a href="?category={{ cat.id }}" class="small {% if request.GET.category == cat.id|stringformat:'s' %}text-white fw-bold{% else %}text-secondary{% endif %} text-decoration-none">{{ cat.name }}</a>
+                    {% endfor %}
+                </div>
+
+                <label class="small text-white fw-bold text-uppercase mt-4 mb-3 d-block">Бренды</label>
+                <div class="d-flex flex-wrap gap-2">
+                    {% for brand in brands %}
+                    <a href="?brand={{ brand.id }}" class="btn btn-sm border-secondary text-white-50 px-2 py-1 small">#{{ brand.name }}</a>
+                    {% endfor %}
+                </div>
+                <a href="{% url 'product_list' %}" class="d-block mt-4 small text-secondary">Сбросить фильтры</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <h1 class="fw-bold mb-0 text-white">Каталог</h1>
+            {% if perms.shop.add_product %}
+                <a href="{% url 'product_create' %}" class="btn-primary-custom">+ Товар</a>
+            {% endif %}
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+            {% for p in products %}
+            <div class="col">
+                <div class="card h-100 p-0 border-0 overflow-hidden" style="background-color: #0c0c0e;">
+                    <div style="aspect-ratio: 1/1; background: #161618;" class="d-flex align-items-center justify-content-center">
+                        {% if p.photo %}
+                            <img src="{{ p.photo.url }}" class="w-100 h-100" style="object-fit: cover;">
+                        {% else %}
+                            <span class="fs-1">🐾</span>
+                        {% endif %}
+                    </div>
+                    <div class="p-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="text-secondary small">{{ p.category.name }}</span>
+                            <div class="gap-2 d-flex">
+                                {% if perms.shop.change_product %}
+                                    <a href="{% url 'product_update' p.pk %}" class="text-secondary small">⚙️</a>
+                                {% endif %}
+                                {% if perms.shop.delete_product %}
+                                    <a href="{% url 'product_delete' p.pk %}" class="text-danger small">🗑️</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <h6 class="fw-bold mb-3 text-white">{{ p.name }}</h6>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-white">{{ p.price }} ₽</span>
+                            <div class="d-flex gap-1">
+                                <a href="{% url 'product_detail' p.pk %}" class="btn btn-sm btn-outline-secondary py-1" style="font-size: 0.7rem;">Детали</a>
+                                {% if request.user.is_authenticated and not user.is_staff and not perms.shop.view_order %}
+                                    <form action="{% url 'basket:basket_add' p.pk %}" method="post" class="m-0">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="count" value="1">
+                                        <input type="hidden" name="reload" value="False">
+                                        <button type="submit" class="btn btn-sm btn-light py-1 fw-bold" style="font-size: 0.7rem;">В корзину</button>
+                                    </form>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12"><p class="text-secondary text-center py-5">Товары не найдены.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

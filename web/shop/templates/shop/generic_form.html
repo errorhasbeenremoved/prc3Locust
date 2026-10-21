@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-6 col-lg-4">
+        <div class="card p-4 border-0 shadow-lg" style="background: #111;">
+            <h2 class="mb-4 text-center text-white fw-bold">
+                {% if form.instance.pk %}Редактирование{% else %}Добавление{% endif %}
+            </h2>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-4">
+                    {{ form.as_p }}
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-success fw-bold py-2">Сохранить</button>
+                    <a href="javascript:history.back()" class="btn btn-outline-secondary btn-sm py-2 text-white">Отмена</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

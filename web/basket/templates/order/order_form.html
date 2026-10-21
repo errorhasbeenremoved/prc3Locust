@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4" style="background: #111; border: 1px solid #222;">
+            <h2 class="text-white mb-4 text-center">Оформление заказа</h2>
+            <form action="{% url 'basket:basket_buy' %}" method="post">
+                {% csrf_token %}
+                {{ form_order.as_p }}
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary fw-bold">Подтвердить заказ</button>
+                    <a href="{% url 'basket:basket_detail' %}" class="btn btn-outline-secondary">Назад в корзину</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

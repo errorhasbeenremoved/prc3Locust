@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-end mb-5">
+    <div>
+        <h1 class="fw-bold mb-1">Бренды</h1>
+        <p class="text-secondary mb-0">Управление торговыми марками</p>
+    </div>
+    {% if user.is_staff %}
+        <a href="{% url 'brand_create' %}" class="btn-primary-custom">+ Добавить бренд</a>
+    {% endif %}
+</div>
+<div class="card p-0 overflow-hidden">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Название бренда</th>
+                {% if user.is_staff %}<th class="text-end">Действия</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in object_list %}
+            <tr>
+                <td class="fw-medium">{{ item.name }}</td>
+                {% if user.is_staff %}
+                <td class="text-end">
+                    <a href="{% url 'brand_update' item.pk %}" class="btn-action me-1">Изменить</a>
+                    <a href="{% url 'brand_delete' item.pk %}" class="btn-action text-danger">Удалить</a>
+                </td>
+                {% endif %}
+            </tr>
+            {% empty %}
+            <tr><td colspan="2" class="text-center py-5 text-secondary">Список брендов пуст</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

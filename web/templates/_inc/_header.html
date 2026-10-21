@@ -1,0 +1,13 @@
+<header style="background-color: #000; color: #fff; text-align: center; padding: 20px 0;">
+    <h1>ЗооМагазин 🐾</h1>
+</header>
+<nav style="background-color: #1a1a1a; padding: 10px; text-align: center; border-bottom: 1px solid #333;">
+    <a href="{% url 'info_view' %}" style="color: #fff; text-decoration: none; margin: 0 10px; font-weight: bold;">Главная</a>
+    <a href="{% url 'product_list' %}" style="color: #fff; text-decoration: none; margin: 0 10px; font-weight: bold;">Каталог</a>
+    <a href="{% url 'category_list' %}" style="color: #fff; text-decoration: none; margin: 0 10px; font-weight: bold;">Категории</a>
+    <a href="{% url 'animal_type_list' %}" style="color: #fff; text-decoration: none; margin: 0 10px; font-weight: bold;">Питомцы</a>
+    <a href="{% url 'brand_list' %}" style="color: #fff; text-decoration: none; margin: 0 10px; font-weight: bold;">Бренды</a>
+    <a href="{% url 'supplier_list' %}" style="color: #fff; text-decoration: none; margin: 0 10px; font-weight: bold;">Поставщики</a>
+    <a href="{% url 'tag_list' %}" style="color: #fff; text-decoration: none; margin: 0 10px; font-weight: bold;">Теги</a>
+    <a href="{% url 'review_list' %}" style="color: #fff; text-decoration: none; margin: 0 10px; font-weight: bold;">Отзывы</a>
+</nav>

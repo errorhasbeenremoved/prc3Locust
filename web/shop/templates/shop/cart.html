@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8">
+        <div class="d-flex justify-content-between align-items-end mb-5">
+            <div>
+                <h1 class="fw-bold mb-1">Корзина</h1>
+                <p class="text-secondary mb-0">Список выбранных товаров</p>
+            </div>
+            <a href="{% url 'product_list' %}" class="text-secondary small text-decoration-none">← В каталог</a>
+        </div>
+
+        {% if cart_items %}
+        <div class="card p-0 overflow-hidden mb-4">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Товар</th>
+                        <th class="text-center">Количество</th>
+                        <th class="text-end pe-4">Сумма</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                    <tr>
+                        <td class="ps-4 py-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <div style="width: 50px; height: 50px; background: #18181b; border-radius: 8px;" class="d-flex align-items-center justify-content-center overflow-hidden">
+                                    {% if item.product.photo %}
+                                        <img src="{{ item.product.photo.url }}" class="w-100 h-100" style="object-fit: cover;">
+                                    {% else %}
+                                        <span>🐾</span>
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-white">{{ item.product.name }}</h6>
+                                    <small class="text-secondary">{{ item.product.price }} ₽ / шт.</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-center">
+                            <div class="d-inline-flex align-items-center gap-3 bg-black p-1 rounded-3 border border-secondary">
+                                <a href="{% url 'cart_item_reduce' item.id %}" class="btn-action px-2 py-0 border-0" style="font-size: 1.2rem;">−</a>
+                                <span class="fw-bold text-white small" style="min-width: 20px;">{{ item.quantity }}</span>
+                                <a href="{% url 'cart_item_add' item.id %}" class="btn-action px-2 py-0 border-0" style="font-size: 1.2rem;">+</a>
+                            </div>
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="d-flex flex-column align-items-end">
+                                <span class="fw-bold text-white">{{ item.total_price }} ₽</span>
+                                <a href="{% url 'cart_item_delete' item.id %}" class="text-danger small mt-1 text-decoration-none" style="font-size: 0.7rem;">Удалить</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card p-4 border-0 shadow-lg" style="background: linear-gradient(145deg, #111, #0c0c0c);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="text-secondary mb-1 small text-uppercase fw-bold">Итого к оплате</p>
+                    <h2 class="fw-bold text-white mb-0">{{ total }} ₽</h2>
+                </div>
+                <a href="{% url 'checkout' %}" class="btn-primary-custom px-5 py-3 fs-5">Оформить заказ</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="card p-5 text-center border-dashed" style="border: 1px dashed var(--border-color); background: transparent;">
+            <div class="fs-1 mb-3">🛒</div>
+            <h4 class="text-white fw-bold mb-2">Корзина пуста</h4>
+            <p class="text-secondary mb-4 small">Кажется, вы еще не добавили ни одного питомца или аксессуара</p>
+            <a href="{% url 'product_list' %}" class="btn-primary-custom d-inline-block">Перейти к покупкам</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

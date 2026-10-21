@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 65vh;">
+    <div class="col-md-6 col-lg-5 text-center">
+        <div class="card p-5 border-0 shadow-lg" style="background: #111;">
+            <div class="mb-4">
+                <div class="d-inline-flex align-items-center justify-content-center bg-danger bg-opacity-10 rounded-circle" style="width: 80px; height: 80px;">
+                    <span class="fs-1">⚠️</span>
+                </div>
+            </div>
+            
+            <h2 class="fw-bold text-white mb-3">Удаление объекта</h2>
+            <p class="text-secondary mb-5 px-2" style="font-size: 1.1rem; line-height: 1.5;">
+                Вы уверены, что хотите безвозвратно удалить <br>
+                <strong class="text-white">"{{ object }}"</strong>?
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="d-grid gap-3">
+                    <button type="submit" class="btn btn-danger fw-bold py-3 shadow-sm" style="background: #e11d48; border: none; border-radius: 12px;">
+                        Подтвердить удаление
+                    </button>
+                    <a href="javascript:history.back()" class="btn-action py-2 text-decoration-none" style="font-size: 0.9rem;">
+                        Отмена и возврат
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

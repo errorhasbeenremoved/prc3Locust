@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title_name %}Регистрация 🐾{% endblock %}
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-6 col-lg-5">
+        <div class="card p-4 border-0 shadow-lg" style="background: #111;">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold text-white">Регистрация</h2>
+            </div>
+            <form method="post" class="signup-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-success fw-bold py-2">Зарегистрироваться</button>
+                </div>
+            </form>
+            <div class="mt-4 text-center">
+                <span class="text-secondary small">Уже есть аккаунт?</span>
+                <a href="{% url 'login' %}" class="text-info small fw-bold ms-1">Войти</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .signup-form .helptext, 
+    .signup-form ul li {
+        color: #e0e0e0 !important;
+        font-size: 0.75rem;
+        margin-top: 5px;
+        display: block;
+    }
+    
+    .signup-form ul {
+        padding-left: 0;
+        list-style: none;
+        margin-bottom: 15px;
+    }
+
+    .signup-form .errorlist {
+        color: #ff5f5f !important;
+        font-weight: 600;
+        font-size: 0.8rem;
+    }
+</style>
+{% endblock %}
