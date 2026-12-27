@@ -24,6 +24,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('basket/', include('basket.urls', namespace='basket')),
+    path('', include('django_prometheus.urls')),
     path('', include('shop.urls')),
     path('api/', include('api_shop.urls')),
 ]
